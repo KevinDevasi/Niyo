@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Crop and compress photos to a 4:6 portrait format." />
+    <title>PhotoReady | 4:6 Photo Processor</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">PhotoReady</p>
+        <h1>Make your photo upload-ready.</h1>
+        <p class="subtitle">Upload any photo. We’ll crop it to a 4:6 portrait ratio, compress it below 2 MB, and prepare it for download.</p>
+      </section>
+
+      <section class="card" aria-labelledby="processor-title">
+        <div class="card-heading">
+          <div>
+            <h2 id="processor-title">Process a photo</h2>
+            <p>JPG, PNG, WebP, and HEIC supported.</p>
+          </div>
+          <span class="target">4:6 · &lt; 2 MB</span>
+        </div>
+
+        <label class="drop-zone" id="dropZone" for="fileInput">
+          <input id="fileInput" type="file" accept="image/*,.heic,.heif" />
+          <span class="upload-icon" aria-hidden="true">↑</span>
+          <strong>Drop a photo here</strong>
+          <span>or click to browse</span>
+          <small>Large files are processed in your browser.</small>
+        </label>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+
+        <div id="result" class="result hidden">
+          <div class="preview-wrap">
+            <img id="preview" alt="Processed photo preview" />
+          </div>
+          <div class="result-info">
+            <p class="success-label">Ready to download</p>
+            <h3 id="resultName">processed-photo.jpg</h3>
+            <div class="stats">
+              <span><b id="dimensions">—</b> dimensions</span>
+              <span><b id="fileSize">—</b> file size</span>
+            </div>
+            <a id="downloadButton" class="button" download="processed-photo.jpg">Download photo</a>
+            <button id="resetButton" class="text-button" type="button">Process another photo</button>
+          </div>
+        </div>
+      </section>
+
+      <p class="privacy-note">🔒 Your photo stays in your browser and is not uploaded to a server.</p>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
